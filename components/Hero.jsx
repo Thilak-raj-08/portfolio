@@ -16,7 +16,6 @@ import {
   RiGraduationCapFill,
   RiReactjsLine,
   RiVuejsFill,
-  RiCodeSSlashLine,
   RiCheckLine,
   RiFileCopyLine,
 } from 'react-icons/ri'
@@ -49,14 +48,15 @@ const terminalCommands = {
     '🎨 Design   : Figma, Adobe XD, Git/GitHub, Bitbucket',
   ],
   projects: [
-    '1. Volt & Grain Gear → 5-Page MagSafe Mobile Accessories Store & EDC Kit Builder',
-    '2. Aetheris Command  → 5-Page Global Treasury, Fleet Logistics & Cloud SLA Dashboard',
-    '3. Veritas Campus ERP → 5-Page University Student Management, Roll-Call & Transcript ERP',
-    '4. Forno Rosso Pizza  → 5-Page Artisanal Wood-Fired Pizza Ordering & Custom Builder',
-    '5. NexaFlow AI        → 5-Page AI DevTools, Agile Kanban & FinOps SaaS Platform',
-    '6. Fresh-Market       → Nuxt.js + Tailwind E-Commerce Platform (Live on Vercel)',
-    '7. Royal Food Corner  → Laravel + Alpine.js Full-Stack Restaurant & Order System',
-    '8. SwiftCabs          → Next.js + React Real-Time Cab Booking Platform',
+    '1. Atlas & Ceylon    → 5-Page Private Tourist Expeditions, Trip Builder & Boarding Pass',
+    '2. Volt & Grain Gear → 5-Page MagSafe Mobile Accessories Store & EDC Kit Builder',
+    '3. Aetheris Command  → 5-Page Global Treasury, Fleet Logistics & Cloud SLA Dashboard',
+    '4. Veritas Campus ERP → 5-Page University Student Management, Roll-Call & Transcript ERP',
+    '5. Forno Rosso Pizza  → 5-Page Artisanal Wood-Fired Pizza Ordering & Custom Builder',
+    '6. NexaFlow AI        → 5-Page AI DevTools, Agile Kanban & FinOps SaaS Platform',
+    '7. Fresh-Market       → Nuxt.js + Tailwind E-Commerce Platform (Live on Vercel)',
+    '8. Royal Food Corner  → Laravel + Alpine.js Full-Stack Restaurant & Order System',
+    '9. SwiftCabs          → Next.js + React Real-Time Cab Booking Platform',
   ],
   contact: [
     '📧 Email    : jeyarajanthilakraj@gmail.com',
@@ -531,9 +531,9 @@ export default function Hero() {
               detail: 'Pearson BTEC Level 5 (BCAS)',
             },
             {
-              value: '8+ Systems',
+              value: '9+ Systems',
               label: 'Production Web Apps',
-              detail: 'Mobile Gear Store, FinOps OS, Campus ERP & SaaS',
+              detail: 'Travel Atelier, Mobile Store, FinOps OS & Campus ERP',
             },
             {
               value: '20+ Tools',

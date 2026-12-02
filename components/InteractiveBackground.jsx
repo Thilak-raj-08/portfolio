@@ -5,7 +5,6 @@ import { motion, useScroll, useSpring } from 'framer-motion'
 
 export default function InteractiveBackground() {
   const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 })
-  const [mounted, setMounted] = useState(false)
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 120,
@@ -14,7 +13,6 @@ export default function InteractiveBackground() {
   })
 
   useEffect(() => {
-    setMounted(true)
     const handleMouseMove = (e) => {
       setMousePos({ x: e.clientX, y: e.clientY })
     }
@@ -36,7 +34,7 @@ export default function InteractiveBackground() {
         <div className="absolute inset-0 bg-grid-pattern opacity-60 dark:opacity-100 [mask-image:radial-gradient(ellipse_80%_70%_at_50%_30%,#000_55%,transparent_100%)]" />
 
         {/* Dynamic Cursor Spotlight */}
-        {mounted && (
+        {mousePos.x > -500 && (
           <div
             className="hidden lg:block absolute w-[650px] h-[650px] rounded-full transition-transform duration-75 ease-out"
             style={{

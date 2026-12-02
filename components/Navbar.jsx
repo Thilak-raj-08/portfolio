@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useSyncExternalStore } from 'react'
 import { useTheme } from 'next-themes'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
@@ -22,17 +22,17 @@ const navLinks = [
   { name: 'Contact', href: '#contact', id: 'contact' },
 ]
 
+const emptySubscribe = () => () => {}
+
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [commandOpen, setCommandOpen] = useState(false)
-  const [mounted, setMounted] = useState(false)
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false)
   const [scrolled, setScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
-  const { theme, setTheme } = useTheme()
+  const { resolvedTheme, setTheme } = useTheme()
 
   useEffect(() => {
-    setMounted(true)
-
     const handleScroll = () => {
       setScrolled(window.scrollY > 24)
     }
@@ -64,7 +64,7 @@ export default function Navbar() {
     }
   }, [])
 
-  const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark')
+  const toggleTheme = () => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')
 
   return (
     <>
@@ -150,7 +150,7 @@ export default function Navbar() {
                   aria-label="Toggle theme"
                   className="w-9 h-9 rounded-xl flex items-center justify-center bg-gray-100/90 dark:bg-gray-800/80 text-gray-700 dark:text-gray-200 hover:text-rose-500 border border-gray-200/80 dark:border-gray-700/80 hover:border-rose-500/40 transition-all"
                 >
-                  {theme === 'dark' ? (
+                  {resolvedTheme === 'dark' ? (
                     <RiSunLine className="text-lg text-amber-400" />
                   ) : (
                     <RiMoonLine className="text-lg" />
@@ -185,7 +185,7 @@ export default function Navbar() {
                   aria-label="Toggle theme"
                   className="w-9 h-9 rounded-xl flex items-center justify-center bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700"
                 >
-                  {theme === 'dark' ? (
+                  {resolvedTheme === 'dark' ? (
                     <RiSunLine className="text-lg text-amber-400" />
                   ) : (
                     <RiMoonLine className="text-lg" />

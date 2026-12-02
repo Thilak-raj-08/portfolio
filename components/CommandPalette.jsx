@@ -17,7 +17,6 @@ import {
   RiLinkedinBoxFill,
   RiFileCopyLine,
   RiCheckLine,
-  RiExternalLinkLine,
   RiCommandLine,
 } from 'react-icons/ri'
 
@@ -25,7 +24,7 @@ export default function CommandPalette({ isOpen, onClose }) {
   const [query, setQuery] = useState('')
   const [copied, setCopied] = useState(false)
   const [selectedIndex, setSelectedIndex] = useState(0)
-  const { theme, setTheme } = useTheme()
+  const { resolvedTheme, setTheme } = useTheme()
 
   // Global keyboard shortcut: Ctrl+K or Cmd+K
   useEffect(() => {
@@ -62,8 +61,8 @@ export default function CommandPalette({ isOpen, onClose }) {
       {
         id: 'nav-projects',
         category: 'Navigation',
-        title: 'Explore Featured Projects',
-        subtitle: 'Veritas Campus ERP, Forno Rosso Pizza, NexaFlow AI & more',
+        title: 'Explore Featured Projects (9)',
+        subtitle: 'Atlas & Ceylon Travel, Volt & Grain, Aetheris OS, Veritas ERP & more',
         icon: RiFolderLine,
         shortcut: 'G P',
         perform: () => {
@@ -141,12 +140,12 @@ export default function CommandPalette({ isOpen, onClose }) {
       {
         id: 'act-theme',
         category: 'Quick Actions',
-        title: `Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`,
+        title: `Switch to ${resolvedTheme === 'dark' ? 'Light' : 'Dark'} Mode`,
         subtitle: 'Toggle portfolio visual appearance',
-        icon: theme === 'dark' ? RiSunLine : RiMoonLine,
+        icon: resolvedTheme === 'dark' ? RiSunLine : RiMoonLine,
         shortcut: 'T',
         perform: () => {
-          setTheme(theme === 'dark' ? 'light' : 'dark')
+          setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')
           onClose()
         },
       },
@@ -179,7 +178,7 @@ export default function CommandPalette({ isOpen, onClose }) {
         },
       },
     ],
-    [copied, onClose, setTheme, theme]
+    [copied, onClose, resolvedTheme, setTheme]
   )
 
   const filteredActions = useMemo(() => {
@@ -193,9 +192,10 @@ export default function CommandPalette({ isOpen, onClose }) {
     )
   }, [actions, query])
 
-  useEffect(() => {
-    setSelectedIndex(0)
-  }, [query, isOpen])
+  const activeIndex =
+    filteredActions.length > 0 && selectedIndex < filteredActions.length
+      ? selectedIndex
+      : 0
 
   useEffect(() => {
     if (!isOpen) return
@@ -212,14 +212,14 @@ export default function CommandPalette({ isOpen, onClose }) {
             ? (prev - 1 + filteredActions.length) % filteredActions.length
             : 0
         )
-      } else if (e.key === 'Enter' && filteredActions[selectedIndex]) {
+      } else if (e.key === 'Enter' && filteredActions[activeIndex]) {
         e.preventDefault()
-        filteredActions[selectedIndex].perform()
+        filteredActions[activeIndex].perform()
       }
     }
     window.addEventListener('keydown', handleArrowKeys)
     return () => window.removeEventListener('keydown', handleArrowKeys)
-  }, [isOpen, filteredActions, selectedIndex])
+  }, [isOpen, filteredActions, activeIndex])
 
   return (
     <AnimatePresence>
@@ -249,7 +249,10 @@ export default function CommandPalette({ isOpen, onClose }) {
                 type="text"
                 autoFocus
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setQuery(e.target.value)
+                  setSelectedIndex(0)
+                }}
                 placeholder="Type a command or search sections (e.g., Projects, CV, Email)..."
                 className="w-full bg-transparent text-gray-900 dark:text-white placeholder-gray-400 text-sm focus:outline-none"
               />
@@ -270,7 +273,7 @@ export default function CommandPalette({ isOpen, onClose }) {
               ) : (
                 filteredActions.map((item, idx) => {
                   const Icon = item.icon
-                  const isSelected = idx === selectedIndex
+                  const isSelected = idx === activeIndex
                   return (
                     <button
                       key={item.id}

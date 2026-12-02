@@ -50,7 +50,7 @@ const quickTemplates = [
     label: '🎓 Internship Opportunity',
     subject: 'Software Engineering Internship Opportunity',
     message:
-      'Hi Thilakraj, we reviewed your portfolio and projects (Fresh-Market, Royal Food Corner, SwiftCabs) and would love to discuss a Software Engineering Internship opportunity with our team.',
+      'Hi Thilakraj, we reviewed your portfolio and multi-page production systems (Atlas & Ceylon, Volt & Grain, Aetheris Command OS, Veritas Campus ERP) and would love to discuss a Software Engineering Internship opportunity with our team.',
   },
   {
     label: '💼 Junior Developer Role',
@@ -71,7 +71,7 @@ const socials = [
     icon: RiGithubFill,
     label: 'GitHub',
     href: 'https://github.com/Thilak-raj-08',
-    color: 'hover:bg-gray-900 dark:hover:bg-white dark:hover:text-gray-900',
+    color: 'hover:bg-gray-900 dark:hover:bg-rose-500',
   },
   {
     icon: RiLinkedinBoxFill,

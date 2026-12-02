@@ -12,6 +12,7 @@ import {
   RiGraduationCapLine,
   RiRadarLine,
   RiSmartphoneLine,
+  RiCompass3Line,
   RiStackLine,
   RiCheckboxCircleFill,
   RiCloseLine,
@@ -22,6 +23,32 @@ import {
 const projects = [
   {
     id: 1,
+    title: 'Atlas & Ceylon Journeys',
+    subtitle: 'Multi-Page Bespoke Tourist Expeditions, Trip Architect & Boarding Pass',
+    description:
+      'A 5-page editorial slow-travel and tourist expedition platform featuring curated Sri Lankan & global private routes, a 4-step Custom Trip & Budget Architect with multi-currency conversion (USD/EUR/GBP/LKR), an interactive Visa & Packing Guide, and printable Concierge Boarding Passes.',
+    icon: RiCompass3Line,
+    tech: ['Next.js 16', 'React 19', 'Tailwind CSS', 'Framer Motion', 'Itinerary State'],
+    category: 'Full Stack',
+    gradient: 'from-emerald-900 via-teal-800 to-amber-800',
+    domain: 'serendib-odyssey-travel.vercel.app',
+    github: 'https://github.com/Thilak-raj-08/serendib-odyssey-travel',
+    demo: 'https://serendib-odyssey-travel.vercel.app',
+    badge: '🌍 New Travel Platform',
+    highlights: [
+      '5 bespoke routes: Dispatch Storefront (/), Expedition Atlas (/destinations), 4-Step Trip Architect (/planner), Visa & Packing Guide (/journal) & Concierge Boarding Pass (/bookings)',
+      'Interactive Custom Trip & Budget Builder across residence tiers, party sizes, and specialist upgrades with live USD/EUR/GBP/LKR conversion',
+      'Day-by-Day Route Dossier inspector, Wishlist saving, and pre-departure checkable packing & visa briefing tool',
+      'Editorial travel magazine typography paired with custom golden-hour coastal, Ceylon Nine Arch, Kyoto & Alpine photography',
+    ],
+    metrics: {
+      architecture: 'Multi-Page Travel & Booking Engine',
+      focus: 'Itinerary Builder & Boarding Pass',
+      deployment: 'Vercel Edge Network',
+    },
+  },
+  {
+    id: 2,
     title: 'Volt & Grain Mobile Gear',
     subtitle: 'Multi-Page MagSafe Accessories Store, EDC Kit Builder & Qi2 Lab',
     description:
@@ -47,7 +74,7 @@ const projects = [
     },
   },
   {
-    id: 2,
+    id: 3,
     title: 'Aetheris Command OS',
     subtitle: 'Multi-Page Global Treasury, Fleet Logistics & Cloud Telemetry Dashboard',
     description:
@@ -73,7 +100,7 @@ const projects = [
     },
   },
   {
-    id: 3,
+    id: 4,
     title: 'Veritas Campus ERP',
     subtitle: 'Multi-Page University Student Management, Attendance & Transcript System',
     description:
@@ -99,7 +126,7 @@ const projects = [
     },
   },
   {
-    id: 4,
+    id: 5,
     title: 'Forno Rosso Pizzeria',
     subtitle: 'Artisanal Wood-Fired Pizza Ordering & Custom Builder',
     description:
@@ -125,7 +152,7 @@ const projects = [
     },
   },
   {
-    id: 5,
+    id: 6,
     title: 'NexaFlow AI',
     subtitle: 'Multi-Page AI Developer Cloud & Agile SaaS Platform',
     description:
@@ -151,7 +178,7 @@ const projects = [
     },
   },
   {
-    id: 6,
+    id: 7,
     title: 'Fresh-Market',
     subtitle: 'Modern E-Commerce Web Application (Frontend)',
     description:
@@ -176,7 +203,7 @@ const projects = [
     },
   },
   {
-    id: 7,
+    id: 8,
     title: 'Royal Food Corner',
     subtitle: 'Full-Stack Restaurant & Order Management System',
     description:
@@ -201,7 +228,7 @@ const projects = [
     },
   },
   {
-    id: 8,
+    id: 9,
     title: 'SwiftCabs',
     subtitle: 'Real-Time Cab Booking Full-Stack Platform',
     description:
